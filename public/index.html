@@ -42,6 +42,12 @@
 @media (max-width: 420px) {
   .filters .dates { grid-template-columns: minmax(0, 1fr); }
 }
+/* Keep weekly shortcuts easy to find in every query mode. */
+.filters #presetField { padding: 12px; border: 2px solid #365b85; border-radius: 10px; background: #eef4fb; }
+.filters #presetField .field-label { font-size: 15px; font-weight: 800; }
+.filters #presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.filters #presets button { min-width: 0; min-height: 44px; padding: 8px 4px; border: 2px solid #365b85; border-radius: 8px; background: #fff; color: #123b64; font-size: 14px; font-weight: 800; white-space: normal; }
+.filters #presets button.on { border-color: #123b64; background: #123b64; color: #fff; }
 </style>
 </head>
 <body>
@@ -80,15 +86,15 @@
         <button data-v="custom">직접지정</button>
       </div>
     </div>
+    <div class="field" id="presetField">
+      <span class="field-label">빠른 선택</span>
+      <div class="chips" id="presets"></div>
+    </div>
     <div class="field">
       <span class="field-label">기간</span>
       <div class="dates">
         <input type="date" id="from" aria-label="시작일"><span>~</span><input type="date" id="to" aria-label="종료일">
       </div>
-    </div>
-    <div class="field" id="presetField">
-      <span class="field-label">빠른 선택</span>
-      <div class="chips" id="presets"></div>
     </div>
     <div class="report-actions">
       <button class="ghost" id="printReport">인쇄</button>
@@ -252,6 +258,6 @@
 <script src="outlook.js"></script>
 <script src="prices.js"></script>
 <script src="report.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261202-quick-presets"></script>
 </body>
 </html>
