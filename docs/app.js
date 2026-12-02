@@ -789,10 +789,13 @@ function renderCharts() {
 
 // ---- 조회 조건 ----
 function renderPresets() {
-  const hasPresets = Boolean(PRESETS[state.mode]);
-  $('#presetField').style.display = hasPresets ? '' : 'none';
-  if (!hasPresets) return;
-  $('#presets').innerHTML = PRESETS[state.cycle].map(([name]) => `<button data-v="${name}" class="${state.preset === name ? 'on' : ''}">${name}</button>`).join('');
+  $('#presetField').style.display = '';
+  const groups = [['week', PRESETS.week]];
+  if (state.mode === 'month') groups.push(['month', PRESETS.month]);
+  $('#presets').innerHTML = groups.flatMap(([cycle, options]) => options.map(([name]) => {
+    const selected = state.mode === cycle && state.preset === name;
+    return `<button type="button" data-v="${name}" data-cycle="${cycle}" class="${selected ? 'on' : ''}" aria-pressed="${selected}">${name}</button>`;
+  })).join('');
 }
 function applyPreset(name) {
   const t = today();
@@ -864,7 +867,10 @@ function bindEvents() {
   $('#presets').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    applyPreset(b.dataset.v);
+    const name = b.dataset.v;
+    state.cycle = b.dataset.cycle;
+    setMode(state.cycle);
+    applyPreset(name);
     loadAll();
   });
   $('#from').addEventListener('change', onDatesChanged);
