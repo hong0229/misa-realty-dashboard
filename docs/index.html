@@ -14,44 +14,63 @@
 .dashboard-guide { max-width: 1480px; margin: 0 auto; padding: 14px 24px; border: 2px solid #829bb8; background: #eef4fb; color: #123b64; font-size: 14px; font-weight: 700; line-height: 1.65; word-break: keep-all; }
 .dashboard-guide strong { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 800; }
 @media (max-width: 600px) { .dashboard-guide { padding: 14px 16px; } }
-/* Clear, readable dashboard controls */
+
+/* Compact controls keep the selected filters and results together on phones. */
 .filters { border-bottom: 2px solid #829bb8; }
 .filters .field { min-width: 0; max-width: 100%; }
 .filters .field-label { font-size: 14px; font-weight: 800; color: #123b64; }
-.filters .seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 2px solid #91a6c0; background: #edf3fa; }
+.filters .seg { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 2px solid #91a6c0; background: #edf3fa; }
 .filters .seg button { min-height: 40px; border: 2px solid #91a6c0; background: #fff; color: #123b64; font-weight: 800; }
 .filters .seg button.on { border-color: var(--navy); background: var(--navy); color: #fff; }
 .filters .dates input { min-width: 0; max-width: 100%; border: 2px solid #829bb8; font-weight: 700; color: #123b64; }
-.filters .chips button { min-height: 40px; border: 2px solid #91a6c0; font-weight: 700; color: #123b64; }
-.filters .chips button.on { border-color: var(--navy); background: #dfeafa; font-weight: 800; }
 .filters .report-actions button { min-height: 40px; border: 2px solid #829bb8; font-weight: 800; }
 .filters .report-actions .primary { border-color: var(--navy); }
-.filters button:focus-visible, .filters input:focus-visible { outline: 3px solid #b58b32; outline-offset: 2px; }
-@media (max-width: 640px) {
-  .filters .filters-in { gap: 16px; align-items: stretch; }
-  .filters .field { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
-  .filters .seg { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filters .seg button { min-width: 0; min-height: 44px; padding: 9px 6px; white-space: normal; line-height: 1.35; }
-  .filters .dates { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
-  .filters .dates input { width: 100%; min-height: 44px; }
-  .filters .dates > span { text-align: center; font-weight: 700; }
-  .filters .chips { gap: 8px; }
-  .filters .chips button { min-height: 44px; padding: 6px 12px; }
-  .filters .report-actions { flex-wrap: wrap; gap: 8px; margin-left: 0; }
-  .filters .report-actions button { min-height: 44px; padding: 8px 14px; }
-}
-@media (max-width: 420px) {
-  .filters .dates { grid-template-columns: minmax(0, 1fr); }
-}
-/* Keep weekly shortcuts easy to find in every query mode. */
-.filters #presetField { padding: 12px; border: 2px solid #365b85; border-radius: 10px; background: #eef4fb; }
-.filters #presetField .field-label { font-size: 15px; font-weight: 800; }
-.filters #presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
-.filters #presets button { min-width: 0; min-height: 44px; padding: 8px 4px; border: 2px solid #365b85; border-radius: 8px; background: #fff; color: #123b64; font-size: 14px; font-weight: 800; white-space: normal; }
+.filters button:focus-visible, .filters input:focus-visible, .filters summary:focus-visible { outline: 3px solid #b58b32; outline-offset: 2px; }
+.filters #presetField { padding: 4px 8px; border: 2px solid #365b85; border-radius: 9px; background: #eef4fb; }
+.filters #presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; min-width: 0; }
+.filters #presets button { min-width: 0; min-height: 40px; padding: 5px 8px; border: 2px solid #365b85; border-radius: 7px; background: #fff; color: #123b64; font-size: 14px; font-weight: 800; white-space: normal; }
 .filters #presets button.on { border-color: #123b64; background: #123b64; color: #fff; }
+.filter-details { display: contents; }
+.filter-details > summary, #viewResults { display: none; }
+.dashboard-guide { padding: 8px 16px; }
+.dashboard-guide summary { cursor: pointer; font-weight: 800; font-size: 14px; }
+.dashboard-guide p { margin: 7px 0 0; }
+@media (max-width: 640px) {
+  .is-embedded .brand .logo, .is-embedded .brand-title, .is-embedded .brand-office, .is-embedded .brand-contact { display: none; }
+  .is-embedded .brand-in { padding: 10px 12px; }
+  .is-embedded .brand .brand-sub { font-size: 18px; }
+  .dashboard-guide { padding: 6px 10px; border-width: 1px; }
+  .filters { position: sticky; top: 0; }
+  .filters .filters-in { padding: 8px; gap: 6px; align-items: stretch; }
+  .filters .field { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 5px; }
+  .filters .field-label { font-size: 14px; white-space: normal; line-height: 1.25; }
+  .filters .seg { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+  .filters .seg button { min-width: 0; min-height: 40px; padding: 4px 1px; font-size: 14px; line-height: 1.25; white-space: normal; word-break: keep-all; }
+  .filters #presetField { padding: 0; border: 0; background: transparent; }
+  .filters #presets { padding: 3px; border: 2px solid #365b85; border-radius: 8px; background: #eef4fb; }
+  .filters #presets button { min-height: 40px; padding: 4px 2px; }
+  .filter-details { display: block; width: 100%; border-top: 1px solid #b5c6d8; }
+  .filter-details > summary { display: block; padding: 6px 3px 2px; min-height: 32px; cursor: pointer; color: #123b64; font-size: 14px; font-weight: 800; }
+  .filter-details > summary::after { content: '＋'; float: right; }
+  .filter-details[open] > summary::after { content: '−'; }
+  .filter-details[open] > .field { margin-top: 8px; }
+  .filters .dates { min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .filters .dates > span { display: none; }
+  .filters .dates input { width: 100%; min-height: 40px; }
+  .filters .report-actions { margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  #viewResults { display: inline-block; }
+  main { padding: 10px 10px 24px; }
+  .report-summary { color: #123b64; font-weight: 700; font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .kpis { gap: 7px; }
+  .kpi { padding: 10px; }
+  .kpi-label, .kpi-sub { overflow-wrap: anywhere; }
+  .site-note { margin: 8px 0 12px; }
+}
+
 </style>
 </head>
 <body>
+<script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
 <header class="brand">
   <div class="brand-in">
     <img class="logo" src="logo.svg" alt="KH 로고" width="66" height="57">
@@ -67,10 +86,10 @@
   </div>
 </header>
 
-<aside class="dashboard-guide" aria-label="대시보드 이용 안내">
-  <strong>지역과 기간을 눌러 확인하세요</strong>
-  풍산동·망월동·선동 등 지역과 주간·월간·3개월 등 기간 항목을 눌러 거래 현황을 확인하세요. ‘직접지정’을 선택하면 원하는 날짜로 조회할 수 있습니다.
-</aside>
+<details class="dashboard-guide" aria-label="대시보드 이용 안내">
+  <summary>지역·기간 선택 이용 안내</summary>
+  <p>풍산동·망월동·선동 등 지역과 주간·월간·3개월 등 기간 항목을 눌러 거래 현황을 확인하세요. ‘직접지정’을 선택하면 원하는 날짜로 조회할 수 있습니다.</p>
+</details>
 
 <section class="filters" aria-label="조회 조건">
   <div class="filters-in">
@@ -84,13 +103,15 @@
         <button data-v="week" class="on">주간</button>
         <button data-v="month">월간</button>
         <button data-v="quarter">3개월</button>
-        <button data-v="custom">직접지정</button>
+        <button data-v="custom" aria-label="직접지정">직접<wbr>지정</button>
       </div>
     </div>
     <div class="field" id="presetField">
       <span class="field-label">빠른 선택</span>
       <div class="chips" id="presets"></div>
     </div>
+    <details class="filter-details" id="filterDetails" open>
+      <summary>날짜 직접 지정 · 인쇄</summary>
     <div class="field">
       <span class="field-label">기간</span>
       <div class="dates">
@@ -100,17 +121,20 @@
     <div class="report-actions">
       <button class="ghost" id="printReport">인쇄</button>
       <button class="primary" id="savePdf">PDF 저장</button>
+      <button class="primary" id="viewResults" type="button">결과 보기</button>
     </div>
+    </details>
   </div>
 </section>
 
 <main>
   <div id="banner" class="banner" hidden></div>
-  <p class="site-note" id="siteNote" hidden></p>
-  <p class="report-summary" id="reportSummary"></p>
+  <p class="report-summary" id="reportSummary" role="status" aria-live="polite"></p>
 
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
   <p class="lag-note">실거래는 계약 후 30일 안에 신고되므로 최근 기간의 건수는 앞으로 늘어날 수 있습니다.</p>
+
+  <p class="site-note" id="siteNote" hidden></p>
 
   <section class="top-grid">
     <div class="panel">
@@ -259,6 +283,6 @@
 <script src="outlook.js?v=mx2q929y"></script>
 <script src="prices.js?v=mx2q929y"></script>
 <script src="report.js?v=mx2q929y"></script>
-<script src="app.js?v=20261202-quick-presets"></script>
+<script src="app.js?v=20261203-compact-results"></script>
 </body>
 </html>
