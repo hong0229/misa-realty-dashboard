@@ -17,6 +17,28 @@ let market = {};
 let listings = [];
 let requestNo = 0;
 
+let revealResultsOnRender = false;
+const compactScreen = window.matchMedia('(max-width: 640px)');
+function configureCompactFilters() {
+  $('#filterDetails').open = !compactScreen.matches;
+  $('.dashboard-guide').open = !compactScreen.matches;
+}
+function prepareResultView() {
+  if (!compactScreen.matches) return;
+  $('#filterDetails').open = false;
+  revealResultsOnRender = true;
+}
+function revealResultView() {
+  if (!revealResultsOnRender || !compactScreen.matches) return;
+  revealResultsOnRender = false;
+  requestAnimationFrame(() => {
+    const top = $('.filters').getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: 'instant' });
+    if (window.self !== window.top) window.parent.postMessage({ type: 'misa-dashboard-results' }, '*');
+  });
+}
+
+
 // ---- 날짜 ----
 const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const addDays = (s, n) => iso(new Date(new Date(s + 'T00:00:00').getTime() + n * DAY));
@@ -133,6 +155,7 @@ function renderData() {
   renderRank();
   renderCharts();
   if (history.trade.length) renderQuotes();
+  revealResultView();
 }
 
 // ---- 핵심 지표 ----
@@ -812,7 +835,7 @@ const autoCycle = () => ((new Date(state.to) - new Date(state.from)) / DAY <= 19
 function setMode(mode) {
   state.mode = mode;
   state.preset = '';
-  $('#cycleSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === mode));
+  $('#cycleSeg').querySelectorAll('button').forEach((x) => { const selected = x.dataset.v === mode; x.classList.toggle('on', selected); x.setAttribute('aria-pressed', String(selected)); });
   renderPresets();
 }
 
@@ -832,25 +855,35 @@ function onDatesChanged() {
 }
 
 function bindEvents() {
+  configureCompactFilters();
+  compactScreen.addEventListener('change', configureCompactFilters);
+  $('#viewResults').addEventListener('click', () => { prepareResultView(); revealResultView(); });
   $('#dongSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     state.dong = b.dataset.v;
-    $('#dongSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    prepareResultView();
+    $('#dongSeg').querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     if (state.selectedId && state.dong !== '전체' && !state.selectedId.startsWith(`${state.dong}|`)) clearSelection();
     renderData();
   });
   $('#cycleSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b || state.mode === b.dataset.v) return;
+    if (!b) return;
+    if (state.mode === b.dataset.v) {
+      if (state.mode === 'custom') { $('#filterDetails').open = true; $('#from').focus(); }
+      return;
+    }
     const mode = b.dataset.v;
     if (mode === 'custom') {
       setMode('custom');
       state.cycle = autoCycle();
       renderSummary();
+      $('#filterDetails').open = true;
       $('#from').focus();
       return loadAll();
     }
+    prepareResultView();
     setMode(mode);
     if (mode === 'quarter') {
       state.cycle = 'week';
@@ -868,6 +901,7 @@ function bindEvents() {
     const b = e.target.closest('button');
     if (!b) return;
     const name = b.dataset.v;
+    prepareResultView();
     state.cycle = b.dataset.cycle;
     setMode(state.cycle);
     applyPreset(name);
@@ -957,7 +991,7 @@ async function init() {
   }
   complexById = new Map(meta.complexes.map((c) => [c.id, c]));
   renderOffice(meta.office || {});
-  $('#dongSeg').innerHTML = ['전체', ...meta.dongs].map((d) => `<button data-v="${d}" class="${d === state.dong ? 'on' : ''}">${d === '전체' ? '미사지구 전체' : d}</button>`).join('');
+  $('#dongSeg').innerHTML = ['전체', ...meta.dongs].map((d) => `<button data-v="${d}" class="${d === state.dong ? 'on' : ''}" aria-pressed="${d === state.dong}" aria-label="${d === '전체' ? '미사지구 전체' : d}">${d === '전체' ? '전체' : d}</button>`).join('');
   const sel = $('#listingForm').complexId;
   sel.innerHTML = [...meta.complexes].filter((c) => c.lat).sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.dong)})</option>`).join('');
   renderListings();
