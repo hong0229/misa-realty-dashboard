@@ -83,7 +83,7 @@ const rentLabel = (r) => (isJeonse(r) ? won(r.deposit) : `${won(r.deposit)} / ${
 const staticCache = new Map();
 function staticFile(name) {
   if (!staticCache.has(name)) {
-    staticCache.set(name, fetch(`data/${name}.json`).then((res) => {
+    staticCache.set(name, fetch(`data/${name}.json`, { cache: 'no-cache' }).then((res) => {
       if (!res.ok) throw new Error(`자료를 불러오지 못했습니다 (${res.status})`);
       return res.json();
     }));
